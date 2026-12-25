@@ -8,23 +8,32 @@ const ArrowRight = () => (
 const fieldBase =
   "w-full text-[14px] text-[#0c0c0c] rounded-[10px] px-3.5 py-3 bg-white transition-all outline-none focus:border-[#326d6d] focus:ring-2 focus:ring-[rgba(50,109,109,0.12)]";
 
+const CONTACT_EMAIL = "contact@sofgent.com";
+// Mail apps cut off or reject very long mailto links.
+const MAILTO_BODY_LIMIT = 1500;
+
+function buildMailto(subject: string, body: string) {
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.slice(0, MAILTO_BODY_LIMIT))}`;
+}
+
 export default function ContactFormModern() {
   const [form, setForm] = useState({ firstName: "", lastName: "", email: "", phone: "", company: "", need: "AI Product / MVP development", budget: "Not sure yet", message: "", company_website: "" });
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
 
   const set = (k: string, v: string) => setForm((p) => ({ ...p, [k]: v }));
 
+  const payload = {
+    name: `${form.firstName} ${form.lastName}`.trim(),
+    email: form.email,
+    phone: form.phone,
+    subject: `${form.need}${form.company ? ` — ${form.company}` : ""}`,
+    message: `Budget: ${form.budget}\n\n${form.message}`,
+    company_website: form.company_website,
+  };
+
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setStatus("submitting");
-    const payload = {
-      name: `${form.firstName} ${form.lastName}`.trim(),
-      email: form.email,
-      phone: form.phone,
-      subject: `${form.need}${form.company ? ` — ${form.company}` : ""}`,
-      message: `Budget: ${form.budget}\n\n${form.message}`,
-      company_website: form.company_website,
-    };
     try {
       const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       setStatus(res.ok ? "success" : "error");
@@ -118,9 +127,20 @@ export default function ContactFormModern() {
         <button type="submit" disabled={status === "submitting"} className="w-full inline-flex items-center justify-center gap-2 text-[14px] font-semibold text-white px-5 py-3.5 rounded-[8px] transition-all hover:opacity-90 disabled:opacity-60" style={{ background: "#326d6d" }}>
           {status === "submitting" ? "Sending…" : <>Request my scoped plan <ArrowRight /></>}
         </button>
-        <p aria-live="polite" role={status === "error" ? "alert" : undefined} className="text-[12.5px] text-[#e11d48] mt-3 text-center" style={{ minHeight: status === "error" ? undefined : 0 }}>
-          {status === "error" ? "Something went wrong. Please try again or email contact@sofgent.com." : ""}
-        </p>
+        <div aria-live="assertive">
+          {status === "error" ? (
+            <div className="mt-4 rounded-[10px] px-4 py-3.5 text-[13px] leading-[1.6] text-[#0c0c0c]" style={{ background: "#fef2f2", border: "1px solid #fecaca" }}>
+              <p className="font-semibold">Your message did not reach us. Nothing you typed is lost.</p>
+              <p className="mt-1">
+                <a href={buildMailto(payload.subject, `${payload.message}\n\n${payload.name}${form.phone ? `\n${form.phone}` : ""}`)} className="font-semibold text-[#326d6d] underline">
+                  Send it by email instead
+                </a>{" "}
+                to {CONTACT_EMAIL} (we filled it in for you), or call{" "}
+                <a href="tel:+8801537740365" className="font-semibold text-[#326d6d] underline">+880 153 7740365</a>.
+              </p>
+            </div>
+          ) : null}
+        </div>
         <p className="text-[12px] text-[#9a9a9a] mt-3.5 text-center">We&apos;ll never share your details. NDAs available on request.</p>
       </form>
     </div>

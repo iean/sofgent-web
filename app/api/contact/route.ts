@@ -1,3 +1,4 @@
+import { randomUUID } from 'crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 import { z } from 'zod';
@@ -51,16 +52,25 @@ function escapeHtml(value: string): string {
 
 type ContactFormData = { name: string; email: string; phone: string; subject: string; message: string };
 
-// WhatsApp notification function
-async function sendWhatsAppNotification(formData: ContactFormData) {
-  const whatsappNumber = process.env.WHATSAPP_NUMBER; // Your WhatsApp number (e.g., +8801537740365)
-  const whatsappApiUrl = process.env.WHATSAPP_API_URL; // Your WhatsApp API endpoint
+// Every configured channel gets the enquiry. One success is enough for the visitor
+// to see a confirmation, so a single broken channel no longer loses the message.
+const CHANNEL_TIMEOUT_MS = 10_000;
 
-  if (!whatsappNumber || !whatsappApiUrl) {
-    console.log('WhatsApp configuration missing');
-    return;
-  }
+// Two email sends run in sequence, so allow more than one channel timeout.
+export const maxDuration = 45;
 
+// SMTP error messages can quote the visitor's address, so log codes where they exist.
+function describeError(error: unknown): string {
+  if (!(error instanceof Error)) return 'unknown error';
+  const { code, responseCode } = error as Error & { code?: unknown; responseCode?: unknown };
+  return typeof code === 'string' ? [code, responseCode].filter(Boolean).join(' ') : error.message;
+}
+
+function isEmailConfigured(): boolean {
+  return Boolean(process.env.EMAIL_USER && process.env.EMAIL_PASS);
+}
+
+async function sendWhatsAppNotification(formData: ContactFormData, apiUrl: string, whatsappNumber: string) {
   const message = `🔔 *New Contact Form Submission*
 
 👤 *Name:* ${formData.name}
@@ -74,7 +84,7 @@ ${formData.message}
 ---
 *Sent from SofGent Website*`;
 
-  const response = await fetch(whatsappApiUrl, {
+  const response = await fetch(apiUrl, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -83,13 +93,31 @@ ${formData.message}
       to: whatsappNumber,
       message: message,
     }),
+    signal: AbortSignal.timeout(CHANNEL_TIMEOUT_MS),
   });
 
   if (!response.ok) {
     throw new Error(`WhatsApp API error: ${response.status}`);
   }
+}
 
-  console.log('WhatsApp notification sent successfully');
+// Backup copy to any service that accepts a JSON POST (CRM, help desk, automation tool).
+async function sendToWebhook(formData: ContactFormData, reference: string, webhookUrl: string) {
+  const response = await fetch(webhookUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      source: 'sofgent.com contact form',
+      reference,
+      receivedAt: new Date().toISOString(),
+      ...formData,
+    }),
+    signal: AbortSignal.timeout(CHANNEL_TIMEOUT_MS),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Contact webhook error: ${response.status}`);
+  }
 }
 
 // Branded confirmation email sent back to the person who submitted the form.
@@ -112,6 +140,70 @@ function buildAutoReplyHtml(name: string): string {
       </div>
     </div>
   `;
+}
+
+async function sendEmail({ name, email, phone, subject, message }: ContactFormData, reference: string) {
+  const safe = {
+    name: escapeHtml(name),
+    email: escapeHtml(email),
+    phone: escapeHtml(phone),
+    subject: escapeHtml(subject),
+    message: escapeHtml(message).replace(/\n/g, '<br>'),
+  };
+
+  // Provider-agnostic SMTP. Defaults target Microsoft 365 (smtp.office365.com,
+  // 587 STARTTLS); override SMTP_HOST/SMTP_PORT/SMTP_SECURE for any other provider.
+  const smtpHost = process.env.SMTP_HOST || 'smtp.office365.com';
+  const smtpPort = Number(process.env.SMTP_PORT || 587);
+  const smtpSecure = process.env.SMTP_SECURE
+    ? process.env.SMTP_SECURE === 'true'
+    : smtpPort === 465; // 465 = implicit TLS, 587 = STARTTLS
+  const transporter = nodemailer.createTransport({
+    host: smtpHost,
+    port: smtpPort,
+    secure: smtpSecure,
+    requireTLS: !smtpSecure, // force STARTTLS on 587 (required by Microsoft 365)
+    auth: {
+      user: process.env.EMAIL_USER,
+      pass: process.env.EMAIL_PASS,
+    },
+    // Nodemailer waits two minutes by default, longer than the function may run.
+    connectionTimeout: CHANNEL_TIMEOUT_MS,
+    greetingTimeout: CHANNEL_TIMEOUT_MS,
+    socketTimeout: CHANNEL_TIMEOUT_MS,
+  });
+
+  // Internal notification — escaped values only.
+  await transporter.sendMail({
+    from: process.env.EMAIL_USER,
+    to: 'contact@sofgent.com',
+    replyTo: email,
+    subject: `Contact Form: ${subject}`,
+    html: `
+      <h2>New Contact Form Submission</h2>
+      <p><strong>Name:</strong> ${safe.name}</p>
+      <p><strong>Email:</strong> ${safe.email}</p>
+      <p><strong>Phone:</strong> ${safe.phone || 'Not provided'}</p>
+      <p><strong>Subject:</strong> ${safe.subject}</p>
+      <p><strong>Message:</strong></p>
+      <p>${safe.message}</p>
+      <p><strong>Reference:</strong> ${reference}</p>
+      <hr>
+      <p><em>This email was sent from the contact form on your website.</em></p>
+    `,
+  });
+
+  // Branded auto-reply to the submitter — best effort, doesn't fail the request.
+  try {
+    await transporter.sendMail({
+      from: process.env.EMAIL_USER,
+      to: email,
+      subject: "We've got your message — SofGent",
+      html: buildAutoReplyHtml(name),
+    });
+  } catch (autoReplyError) {
+    console.error(`[contact] ${reference}: auto-reply failed: ${describeError(autoReplyError)}`);
+  }
 }
 
 export async function POST(request: NextRequest) {
@@ -139,82 +231,48 @@ export async function POST(request: NextRequest) {
     // Honeypot tripped — silently report success so bots don't learn to adapt.
     if (company_website) {
       console.log('Honeypot tripped, dropping submission silently', { ip });
-      return NextResponse.json({ message: 'Email sent successfully' }, { status: 200 });
+      return NextResponse.json({ message: 'Message received' }, { status: 200 });
     }
 
-    const safe = {
-      name: escapeHtml(name),
-      email: escapeHtml(email),
-      phone: escapeHtml(phone),
-      subject: escapeHtml(subject),
-      message: escapeHtml(message).replace(/\n/g, '<br>'),
-    };
+    const enquiry: ContactFormData = { name, email, phone, subject, message };
+    const reference = randomUUID().slice(0, 8);
+    const { CONTACT_WEBHOOK_URL, WHATSAPP_API_URL, WHATSAPP_NUMBER } = process.env;
 
-    // Provider-agnostic SMTP. Defaults target Microsoft 365 (smtp.office365.com,
-    // 587 STARTTLS); override SMTP_HOST/SMTP_PORT/SMTP_SECURE for any other provider.
-    const smtpHost = process.env.SMTP_HOST || 'smtp.office365.com';
-    const smtpPort = Number(process.env.SMTP_PORT || 587);
-    const smtpSecure = process.env.SMTP_SECURE
-      ? process.env.SMTP_SECURE === 'true'
-      : smtpPort === 465; // 465 = implicit TLS, 587 = STARTTLS
-    const transporter = nodemailer.createTransport({
-      host: smtpHost,
-      port: smtpPort,
-      secure: smtpSecure,
-      requireTLS: !smtpSecure, // force STARTTLS on 587 (required by Microsoft 365)
-      auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS,
-      },
+    const channels: { name: string; send: Promise<void> }[] = [];
+    if (isEmailConfigured()) {
+      channels.push({ name: 'email', send: sendEmail(enquiry, reference) });
+    }
+    if (CONTACT_WEBHOOK_URL) {
+      channels.push({ name: 'webhook', send: sendToWebhook(enquiry, reference, CONTACT_WEBHOOK_URL) });
+    }
+    if (WHATSAPP_API_URL && WHATSAPP_NUMBER) {
+      channels.push({ name: 'whatsapp', send: sendWhatsAppNotification(enquiry, WHATSAPP_API_URL, WHATSAPP_NUMBER) });
+    }
+
+    const results = await Promise.allSettled(channels.map((channel) => channel.send));
+    results.forEach((result, index) => {
+      if (result.status === 'rejected') {
+        console.error(`[contact] ${reference}: ${channels[index].name} failed: ${describeError(result.reason)}`);
+      }
     });
 
-    // Internal notification — escaped values only.
-    await transporter.sendMail({
-      from: process.env.EMAIL_USER,
-      to: 'contact@sofgent.com',
-      replyTo: email,
-      subject: `Contact Form: ${subject}`,
-      html: `
-        <h2>New Contact Form Submission</h2>
-        <p><strong>Name:</strong> ${safe.name}</p>
-        <p><strong>Email:</strong> ${safe.email}</p>
-        <p><strong>Phone:</strong> ${safe.phone || 'Not provided'}</p>
-        <p><strong>Subject:</strong> ${safe.subject}</p>
-        <p><strong>Message:</strong></p>
-        <p>${safe.message}</p>
-        <hr>
-        <p><em>This email was sent from the contact form on your website.</em></p>
-      `,
-    });
-
-    // Branded auto-reply to the submitter — best effort, doesn't fail the request.
-    try {
-      await transporter.sendMail({
-        from: process.env.EMAIL_USER,
-        to: email,
-        subject: "We've got your message — SofGent",
-        html: buildAutoReplyHtml(name),
-      });
-    } catch (autoReplyError) {
-      console.error('Auto-reply email failed:', autoReplyError);
+    if (!results.some((result) => result.status === 'fulfilled')) {
+      console.error(
+        channels.length === 0
+          ? `[contact] ${reference}: no delivery channel is configured, enquiry not delivered`
+          : `[contact] ${reference}: every channel failed, enquiry not delivered`
+      );
+      return NextResponse.json(
+        { error: 'Your message could not be delivered', reference },
+        { status: 503 }
+      );
     }
 
-    // Send WhatsApp notification
-    try {
-      await sendWhatsAppNotification({ name, email, phone, subject, message });
-    } catch (whatsappError) {
-      console.error('WhatsApp notification failed:', whatsappError);
-      // Don't fail the entire request if WhatsApp fails
-    }
-
-    return NextResponse.json(
-      { message: 'Email sent successfully' },
-      { status: 200 }
-    );
+    return NextResponse.json({ message: 'Message received' }, { status: 200 });
   } catch (error) {
-    console.error('Error sending email:', error);
+    console.error(`[contact] Request failed: ${describeError(error)}`);
     return NextResponse.json(
-      { error: 'Failed to send email' },
+      { error: 'Your message could not be delivered' },
       { status: 500 }
     );
   }
