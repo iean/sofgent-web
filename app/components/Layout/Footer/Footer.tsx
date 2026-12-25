@@ -5,15 +5,16 @@ import logo from "@assets/images/sofgent-logo.svg";
 const services = [
   { title: "AI Product & MVP Development", href: "/product-development" },
   { title: "AI Document Automation", href: "/services/document-intelligence-systems" },
-  { title: "Custom Software & Integration", href: "/custom-software" },
+  { title: "Custom Software", href: "/custom-software" },
+  { title: "System Integration", href: "/services/system-integration" },
   { title: "All Services", href: "/services" },
 ];
 
 const solutions = [
-  { title: "AI Knowledge Base", href: "/services/saas-micro-saas-solutions" },
+  { title: "AI Knowledge Base", href: "/services/ai-knowledge-base" },
   { title: "AI Knowledge & Quality", href: "/services/advanced-ai-solutions" },
-  { title: "AI Employee Onboarding", href: "/services/system-integration" },
-  { title: "AI-Enabled Custom CRM", href: "/services/custom-software-development" },
+  { title: "AI Employee Onboarding", href: "/services/ai-employee-onboarding" },
+  { title: "AI-Enabled Custom CRM", href: "/services/ai-enabled-custom-crm" },
 ];
 
 const company = [

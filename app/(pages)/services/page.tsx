@@ -54,7 +54,7 @@ export default async function ServicesPage() {
               Solution lineup
             </div>
             <h2 className="font-black tracking-[-0.04em] leading-[1.1] text-[#0c0c0c] mb-3" style={{ fontSize: "clamp(24px, 3vw, 38px)" }}>Focused products and internal systems.</h2>
-            <p className="text-[15px] text-[#6a6a6a] max-w-[560px] mx-auto">Our three core services — AI product &amp; MVP development, AI document automation, and AI integration — delivered as five focused, production-ready solutions.</p>
+            <p className="text-[15px] text-[#6a6a6a] max-w-[560px] mx-auto">Our three core services — AI product &amp; MVP development, AI document automation, and AI integration — delivered as six focused, production-ready solutions.</p>
           </div>
 
           <div className="flex items-center justify-center gap-3 mb-10 flex-wrap">

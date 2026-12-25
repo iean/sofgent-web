@@ -45,7 +45,7 @@ const aiStudioServiceOverrides: Record<
    string,
    Pick<SanityServiceItem, "title" | "description" | "eyebrow" | "proof" | "isPrimary">
 > = {
-   "saas-micro-saas-solutions": {
+   "ai-knowledge-base": {
       title: "AI Knowledge Base",
       description:
          "An intelligent knowledge platform that turns SOPs, playbooks, and team expertise into trusted, searchable answers.",
@@ -62,6 +62,14 @@ const aiStudioServiceOverrides: Record<
       isPrimary: true,
    },
    "system-integration": {
+      title: "System Integration",
+      description:
+         "Connect your CRM, finance, payments, and internal tools so data moves between them without manual re-entry.",
+      eyebrow: "Connected systems",
+      proof: "Built with retries, duplicate protection, and an exception list your team can act on.",
+      isPrimary: true,
+   },
+   "ai-employee-onboarding": {
       title: "AI Employee Onboarding",
       description:
          "A role-aware onboarding platform that connects tasks, learning, knowledge, and progress into one guided employee journey.",
@@ -69,7 +77,7 @@ const aiStudioServiceOverrides: Record<
       proof: "Standardise the first 30, 60, and 90 days while giving every new hire contextual guidance.",
       isPrimary: true,
    },
-   "custom-software-development": {
+   "ai-enabled-custom-crm": {
       title: "AI-Enabled Custom CRM",
       description:
          "A customer intelligence platform tailored to your pipeline, service model, communications, and operational workflow.",
