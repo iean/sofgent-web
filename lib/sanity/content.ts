@@ -1,8 +1,9 @@
 import { getFallbackProjectBySlug, getFallbackProjectCollections, getFallbackServiceBySlug, getFallbackServices } from "@/lib/content/fallback";
+import { getFallbackLiveProjects } from "@/lib/content/liveProjects";
 import { curatedServiceSlugs } from "@/lib/content/serviceCatalog";
 import { sanityFetch } from "@/lib/sanity/client";
 import { isSanityConfigured } from "@/lib/sanity/env";
-import { FAQS_QUERY, HOMEPAGE_CASE_STUDIES_QUERY, LIVE_PROJECT_QUERY, LIVE_PROJECT_SLUGS_QUERY, LIVE_PROJECTS_QUERY, PROJECT_QUERY, PROJECT_SLUGS_QUERY, PROJECTS_QUERY, SERVICE_QUERY, SERVICE_SLUGS_QUERY, SERVICES_QUERY, SITEMAP_DATES_QUERY } from "@/lib/sanity/queries";
+import { FAQS_QUERY, HOMEPAGE_CASE_STUDIES_QUERY, LIVE_PROJECTS_QUERY, PROJECT_QUERY, PROJECT_SLUGS_QUERY, PROJECTS_QUERY, SERVICE_QUERY, SERVICE_SLUGS_QUERY, SERVICES_QUERY, SITEMAP_DATES_QUERY } from "@/lib/sanity/queries";
 import type { SanityFaqItem, SanityLiveProjectItem, SanityProjectItem, SanityServiceItem } from "@/lib/sanity/types";
 
 function logSanityError(scope: string, error: unknown) {
@@ -21,13 +22,13 @@ const liveProjectOverridesBySlug: Record<string, Partial<SanityLiveProjectItem>>
    "easykt-ai-knowledge-base": {
       title: "EasyKT — Knowledge Transfer & Onboarding Platform",
       eyebrow: "Knowledge ops · SaaS",
-      relationship: "Ongoing product engineering",
+      relationship: "SofGent's own product",
       description:
          "A live workspace for knowledge transfer, onboarding, and governed internal search that syncs source material and turns team know-how into usable training content.",
       overview:
          "EasyKT is a live product for teams that need operational knowledge to stay usable after the meeting ends and after the expert walks away. The current platform combines workspace sync for Google Drive and uploads, pipeline tracking, searchable knowledge, onboarding flows, skill matrices, and source-scoped training draft generation so teams can capture, find, and reuse what matters.",
       supportScope:
-         "SofGent continues to support product design, engineering, and release hardening as EasyKT expands its source sync, onboarding, and knowledge operations workflows.",
+         "SofGent designs, builds, and maintains EasyKT, including its source sync, onboarding, and knowledge operations workflows.",
       technologies: [
          "Google Drive sync",
          "Knowledge search",
@@ -218,7 +219,7 @@ export async function getHomepageCaseStudies(): Promise<SanityProjectItem[]> {
 
 export async function getLiveProjects(): Promise<SanityLiveProjectItem[]> {
    if (!isSanityConfigured) {
-      return [];
+      return getFallbackLiveProjects();
    }
 
    try {
@@ -226,47 +227,22 @@ export async function getLiveProjects(): Promise<SanityLiveProjectItem[]> {
          query: LIVE_PROJECTS_QUERY,
          revalidate: 60,
       });
-      return items.map(withLiveProjectOverrides);
+      return items.length > 0 ? items.map(withLiveProjectOverrides) : getFallbackLiveProjects();
    } catch (error) {
       logSanityError("Failed to fetch live projects", error);
-      return [];
+      return getFallbackLiveProjects();
    }
 }
 
 export async function getLiveProjectBySlug(slug: string): Promise<SanityLiveProjectItem | null> {
-   if (!isSanityConfigured) {
-      return null;
-   }
-
-   try {
-      const item = await sanityFetch<SanityLiveProjectItem | null>({
-         query: LIVE_PROJECT_QUERY,
-         params: { slug },
-         revalidate: 60,
-      });
-      return item ? withLiveProjectOverrides(item) : null;
-   } catch (error) {
-      logSanityError(`Failed to fetch live project "${slug}"`, error);
-      return null;
-   }
+   // Resolved from the list so that a project hidden in Sanity is not brought back by the fallback.
+   const projects = await getLiveProjects();
+   return projects.find((project) => project.slug === slug) ?? null;
 }
 
 export async function getLiveProjectSlugs(): Promise<string[]> {
-   if (!isSanityConfigured) {
-      return [];
-   }
-
-   try {
-      const items = await sanityFetch<Array<{ slug?: string }>>({
-         query: LIVE_PROJECT_SLUGS_QUERY,
-         revalidate: 60,
-      });
-
-      return items.map((item) => item.slug).filter(Boolean) as string[];
-   } catch (error) {
-      logSanityError("Failed to fetch live project slugs", error);
-      return [];
-   }
+   const projects = await getLiveProjects();
+   return projects.map((project) => project.slug);
 }
 
 export async function getProjectBySlug(slug: string): Promise<SanityProjectItem | null> {

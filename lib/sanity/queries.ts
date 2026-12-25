@@ -168,39 +168,6 @@ export const LIVE_PROJECTS_QUERY = `
   }
 `;
 
-export const LIVE_PROJECT_QUERY = `
-  *[
-    _type == "liveProject" &&
-    slug.current == $slug &&
-    isVisible != false
-  ][0] {
-    _id,
-    title,
-    "slug": slug.current,
-    eyebrow,
-    relationship,
-    description,
-    overview,
-    supportScope,
-    websiteUrl,
-    "imageUrl": cardImage.asset->url,
-    "imageAlt": coalesce(cardImage.alt, title),
-    technologies,
-    "highlights": highlights[]{value, label},
-    order
-  }
-`;
-
-export const LIVE_PROJECT_SLUGS_QUERY = `
-  *[
-    _type == "liveProject" &&
-    defined(slug.current) &&
-    isVisible != false
-  ] {
-    "slug": slug.current
-  }
-`;
-
 export const BLOG_POSTS_QUERY = `
   *[
     _type == "blogPost" &&
