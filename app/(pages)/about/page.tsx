@@ -21,7 +21,7 @@ const values = [
 
 const stats = [
   { n: "4–6", l: "Weeks to ship" },
-  { n: "0", l: "Critical launch bugs" },
+  { n: "30 days", l: "Post-launch support" },
   { n: "100%", l: "Client-owned code" },
   { n: "UK + US", l: "Clients served" },
 ];

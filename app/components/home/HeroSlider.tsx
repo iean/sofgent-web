@@ -122,8 +122,8 @@ export default function HeroSlider() {
             </svg>
           </div>
           <div>
-            <div className="text-[13px] font-semibold text-[#0c0c0c] leading-tight">0 critical</div>
-            <div className="text-[10px] text-[#9a9a9a]">Launch bugs</div>
+            <div className="text-[13px] font-semibold text-[#0c0c0c] leading-tight">30 days</div>
+            <div className="text-[10px] text-[#9a9a9a]">Post-launch support</div>
           </div>
         </div>
       </div>

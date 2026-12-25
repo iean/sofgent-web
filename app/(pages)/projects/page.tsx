@@ -28,7 +28,7 @@ export default async function ProjectArchive() {
           <div className="max-w-[760px]">
             <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.08em] uppercase px-3 py-1.5 rounded-full mb-5" style={{ color: "#67e8f9", background: "rgba(103,232,249,0.1)", border: "1px solid rgba(103,232,249,0.18)" }}>Selected work</span>
             <h1 className="font-bold tracking-[-0.045em] text-white leading-[1.0] mb-5" style={{ fontSize: "clamp(40px, 5.2vw, 60px)" }}>Products we&apos;ve shipped to <span style={{ color: "#67e8f9" }}>production.</span></h1>
-            <p className="text-[17px] leading-[1.65] max-w-[540px]" style={{ color: "rgba(255,255,255,0.6)" }}>Not concepts. Not pilots. Real platforms live with real users — with the outcomes to prove it.</p>
+            <p className="text-[17px] leading-[1.65] max-w-[540px]" style={{ color: "rgba(255,255,255,0.6)" }}>Not concepts. Not pilots. Live platforms, plus case studies that show the problem, the architecture, and what we built.</p>
           </div>
         </div>
       </section>
@@ -80,7 +80,7 @@ export default async function ProjectArchive() {
           <div className="mb-9 max-w-[680px]">
             <div className="flex items-center gap-2 mb-2"><span className="w-4 h-0.5 rounded-full bg-[#326d6d]" /><p className="text-[11px] font-bold tracking-[0.1em] uppercase text-[#326d6d]">Case studies</p></div>
             <h2 className="font-bold tracking-[-0.035em] text-[#0c0c0c] mb-2" style={{ fontSize: "clamp(26px,3vw,38px)" }}>How we solved complex product problems.</h2>
-            <p className="text-[14px] leading-[1.65] text-[#6a6a6a]">Detailed delivery stories covering the challenge, architecture, solution, and measurable outcome.</p>
+            <p className="text-[14px] leading-[1.65] text-[#6a6a6a]">Detailed delivery stories covering the challenge, architecture, solution, and result.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {caseStudies.map((study) => (
@@ -108,7 +108,7 @@ export default async function ProjectArchive() {
           <div className="grid grid-cols-1 md:grid-cols-3 rounded-[12px] overflow-hidden bg-white" style={{ border: "0.5px solid #eaeaea" }}>
             {[
               { t: "Production-grade", d: "Real architecture, tests, monitoring, and docs — code your own engineers would approve in review." },
-              { t: "Shipped in weeks", d: "Scoped, built, tested, and live in 4–6 weeks. Fixed scope, fixed price, zero critical launch bugs." },
+              { t: "Shipped in weeks", d: "Scoped, built, tested, and live in 4–6 weeks. Fixed scope, fixed price, and 30 days of support after launch." },
               { t: "Yours to keep", d: "Delivered in your repos and your cloud. You own all the IP and code — no lock-in." },
             ].map((c, i) => (
               <div key={c.t} className="p-7" style={i < 2 ? { borderRight: "0.5px solid #eaeaea" } : {}}>

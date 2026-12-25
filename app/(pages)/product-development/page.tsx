@@ -55,7 +55,7 @@ const packages = [
   },
   {
     name: "MVP Launch",
-    duration: "3–4 weeks",
+    duration: "4–6 weeks",
     price: "From £6,000",
     color: "#0c0c0c",
     highlight: true,
@@ -117,9 +117,9 @@ export default function ProductDevelopmentPage() {
           {/* Stat strip */}
           <div className="grid grid-cols-3 gap-4 max-w-[600px]">
             {[
-              { n: "4–6 wk", label: "Avg time to launch" },
+              { n: "4–6 wk", label: "Typical MVP delivery" },
               { n: "100%", label: "Code ownership" },
-              { n: "0", label: "Launch-day bugs, every project" },
+              { n: "30 days", label: "Post-launch support" },
             ].map((s) => (
               <div key={s.label} className="text-center p-4 rounded-[12px]" style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.07)" }}>
                 <div className="text-[22px] font-black text-white tracking-[-0.04em]">{s.n}</div>
