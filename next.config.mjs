@@ -31,6 +31,22 @@ const nextConfig = {
          },
       ],
    },
+   // Service pages moved to URLs that name what they sell. /services/system-integration keeps
+   // its URL and now describes system integration.
+   async redirects() {
+      return [
+         {
+            source: "/services/saas-micro-saas-solutions",
+            destination: "/services/ai-knowledge-base",
+            permanent: true,
+         },
+         {
+            source: "/services/custom-software-development",
+            destination: "/services/ai-enabled-custom-crm",
+            permanent: true,
+         },
+      ];
+   },
    async headers() {
       return [
          // Baseline security headers on every route

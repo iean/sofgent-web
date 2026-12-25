@@ -1,7 +1,7 @@
 ---
 icon: "/icons/services/software-development.svg"
-title: Custom Software Development
-description: Tailored software development services for specific needs.
+title: AI-Enabled Custom CRM
+description: A CRM built around your pipeline, service model, communications, and workflow.
 order: 1
 ---
 
