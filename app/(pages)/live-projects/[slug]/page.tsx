@@ -16,10 +16,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     return { title: "Live project | SofGent" };
   }
 
-  const image = project.imageUrl || "/opengraph-image";
+  // Social platforms do not render SVG previews, so those projects use the site image.
+  const isRasterImage = project.imageUrl && !/\.svg(\?|$)/i.test(project.imageUrl);
+  const image = isRasterImage ? project.imageUrl! : "/opengraph-image";
 
   return {
-    title: `${project.title} | SofGent live work`,
+    title: `${project.title} | SofGent`,
     description: project.description,
     alternates: { canonical: `https://www.sofgent.com/live-projects/${slug}` },
     openGraph: {
@@ -51,7 +53,7 @@ export default async function LiveProjectDetails({ params }: { params: Promise<{
       <section className="border-b border-[#e6e6e6] bg-white">
         <div className="max-w-[1140px] mx-auto px-6 md:px-8 py-14 md:py-20">
           <Link href="/#live-projects" className="inline-flex items-center gap-2 text-[12px] font-semibold text-[#326d6d] mb-8 hover:opacity-75">
-            <span aria-hidden="true">←</span> Live client work
+            <span aria-hidden="true">←</span> Live work
           </Link>
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.05fr] gap-10 lg:gap-14 items-center">
             <div>
