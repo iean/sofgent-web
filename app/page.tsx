@@ -328,7 +328,7 @@ export default async function Home() {
                 What we do
               </p>
               <h2 className="font-bold tracking-[-0.04em] text-[#0c0c0c] leading-[1.05]" style={{ fontSize: "clamp(30px,3.6vw,46px)" }}>
-                Three things we do{" "}<br />better than anyone.
+                Three things we build,{" "}<br />end to end.
               </h2>
             </div>
             <Link

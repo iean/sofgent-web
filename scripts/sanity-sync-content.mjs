@@ -518,7 +518,7 @@ function loadCaseStudies() {
       architectureHighlight:
         "OCR and extraction pipeline with structured outputs, review queue, and API delivery layer.",
       technologies: ["FastAPI", "Transformers", "Tesseract", "Angular", "AWS"],
-      outcomes: ["Manual review eliminated", "Structured, validated outputs"],
+      outcomes: ["Human review for exceptions only", "Structured, validated outputs"],
       thumbnail: "/images/case-studies/document-automation.svg",
       screenshots: mapScreenshots([
         {
