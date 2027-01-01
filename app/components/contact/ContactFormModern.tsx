@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { trackLead } from "@/lib/analytics";
 
 const ArrowRight = () => (
   <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5h9M7.5 3l3.5 3.5L7.5 10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -27,6 +28,8 @@ export default function ContactFormModern() {
     };
     try {
       const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      // The API also answers 200 when the honeypot is filled, so skip those.
+      if (res.ok && !form.company_website) trackLead("contact");
       setStatus(res.ok ? "success" : "error");
     } catch {
       setStatus("error");

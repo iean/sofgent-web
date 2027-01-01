@@ -2,29 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { updateConsent } from "@/lib/analytics";
 
 const STORAGE_KEY = "sg-cookie-consent";
-
-declare global {
-  interface Window {
-    dataLayer?: unknown[];
-  }
-}
-
-function updateConsent(value: "granted" | "denied") {
-  window.dataLayer = window.dataLayer || [];
-  // Mirrors the gtag() shim defined in the consent-default script.
-  window.dataLayer.push([
-    "consent",
-    "update",
-    {
-      ad_storage: value,
-      ad_user_data: value,
-      ad_personalization: value,
-      analytics_storage: value,
-    },
-  ]);
-}
 
 export default function CookieConsent() {
   const [visible, setVisible] = useState(false);
