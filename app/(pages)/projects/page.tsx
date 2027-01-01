@@ -37,9 +37,9 @@ export default async function ProjectArchive() {
       <section className="border-b border-[#eaeaea]" style={{ padding: "72px 0" }}>
         <div className="max-w-[1140px] mx-auto px-8">
           <div className="mb-9 max-w-[680px]">
-            <div className="flex items-center gap-2 mb-2"><span className="w-4 h-0.5 rounded-full bg-[#22c55e]" /><p className="text-[11px] font-bold tracking-[0.1em] uppercase text-[#22a34a]">Live client work</p></div>
+            <div className="flex items-center gap-2 mb-2"><span className="w-4 h-0.5 rounded-full bg-[#22c55e]" /><p className="text-[11px] font-bold tracking-[0.1em] uppercase text-[#22a34a]">Live work</p></div>
             <h2 className="font-bold tracking-[-0.035em] text-[#0c0c0c] mb-2" style={{ fontSize: "clamp(26px,3vw,38px)" }}>Products running in production.</h2>
-            <p className="text-[14px] leading-[1.65] text-[#6a6a6a]">Public products and platforms that SofGent currently supports or has shipped for clients.</p>
+            <p className="text-[14px] leading-[1.65] text-[#6a6a6a]">Platforms we shipped for clients, plus EasyKT, the product we build and run ourselves.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 rounded-[12px] overflow-hidden" style={{ border: "0.5px solid #eaeaea" }}>
             {projects.map((p, i) => (
@@ -70,7 +70,6 @@ export default async function ProjectArchive() {
               </Link>
             ))}
           </div>
-          <p className="text-center text-[12.5px] text-[#9a9a9a] mt-8">More live work will appear here as it is published in Sanity.</p>
         </div>
       </section>
 

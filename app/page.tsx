@@ -551,10 +551,10 @@ export default async function Home() {
             </div>
             <Link href="/projects" className="text-[13px] font-medium text-[#6a6a6a] hover:text-[#0c0c0c] transition-colors flex items-center gap-1">All projects <ArrowRight /></Link>
           </div>
-          {/* Featured live client work */}
+          {/* Featured live work */}
           <div className="flex items-center gap-2 mb-3">
             <span className="w-1.5 h-1.5 rounded-full" style={{ background: "#22c55e" }} />
-            <p className="text-[11px] font-bold tracking-[0.08em] uppercase" style={{ color: "#22c55e" }}>Live client work</p>
+            <p className="text-[11px] font-bold tracking-[0.08em] uppercase" style={{ color: "#22c55e" }}>Live work</p>
           </div>
           <div id="live-projects" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-14">
             {liveProjects.map((p) => (
