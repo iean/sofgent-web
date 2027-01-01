@@ -4,6 +4,7 @@ import Script from "next/script";
 import type { Metadata } from "next";
 import CookieConsent from "./components/common/CookieConsent";
 import JsonLd from "./components/seo/JsonLd";
+import { GA_MEASUREMENT_ID } from "@/lib/analytics";
 import { SAME_AS } from "./components/seo/schema";
 
 const SITE_URL = "https://www.sofgent.com";
@@ -122,6 +123,26 @@ export default function RootLayout({
               });
             `,
           }}
+        />
+        {/* Google Analytics 4. Sends page views and the events in lib/analytics.ts.
+            The Tag Manager container has no Google tag for this ID, so it records no
+            page views itself. Do not add one there as well, or visits count twice. */}
+        <Script
+          id="ga4-config"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              window.gtag = window.gtag || function(){dataLayer.push(arguments);};
+              gtag('js', new Date());
+              gtag('config', '${GA_MEASUREMENT_ID}');
+            `,
+          }}
+        />
+        <Script
+          id="ga4-script"
+          strategy="afterInteractive"
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
         />
         {/* Google Tag Manager Script */}
         <Script
