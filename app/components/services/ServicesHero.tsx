@@ -47,7 +47,7 @@ const cards = [
     n: "04",
     title: "Deploy + handover",
     desc: "Production deploy, monitoring, docs, and 30-day support included.",
-    metric: "Zero launch-day bugs",
+    metric: "30-day support included",
   },
 ];
 

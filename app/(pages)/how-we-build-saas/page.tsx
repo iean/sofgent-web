@@ -90,8 +90,8 @@ export default function HowWeBuildSaaSPage() {
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round"><path d="M12 2 4 5v6c0 5 3.5 8 8 11 4.5-3 8-6 8-11V5z" /><path d="M9 12l2 2 4-4" /></svg>
             </div>
             <div>
-              <h3 className="text-[18px] font-bold tracking-[-0.02em] text-[#0c0c0c] mb-1">The zero-critical-bug launch guarantee</h3>
-              <p className="text-[14px] text-[#1a1a1a] leading-[1.6]">Every product we&apos;ve shipped went live without a single critical bug — and we back it. If a critical bug ships on launch day, we fix it free, immediately. Plus 30 days of support, included.</p>
+              <h3 className="text-[18px] font-bold tracking-[-0.02em] text-[#0c0c0c] mb-1">Critical launch bugs, fixed free</h3>
+              <p className="text-[14px] text-[#1a1a1a] leading-[1.6]">If a critical bug ships on launch day, we fix it free, immediately. 30 days of post-launch support is included.</p>
             </div>
           </div>
         </div>

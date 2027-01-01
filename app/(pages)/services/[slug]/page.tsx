@@ -320,15 +320,10 @@ function buildHighlights(service: Awaited<ReturnType<typeof getServiceBySlug>>) 
   return items.slice(0, 3);
 }
 
-function buildPrimaryStats(service: NonNullable<Awaited<ReturnType<typeof getServiceBySlug>>>, sections: ContentSection[]) {
-  const bulletCount = sections.reduce(
-    (count, section) => count + section.body.filter((line) => line.startsWith("- ")).length,
-    0,
-  );
-
+function buildPrimaryStats(service: NonNullable<Awaited<ReturnType<typeof getServiceBySlug>>>) {
   return [
     { label: "Delivery model", value: "Scoped project or retained team" },
-    { label: "Typical timeline", value: bulletCount > 10 ? "4–8 weeks to launch" : "2–6 weeks to deliver" },
+    { label: "Typical timeline", value: "1–6 weeks, fixed at scoping" },
     { label: "Engagement focus", value: service.eyebrow ?? "Production-ready engineering" },
   ];
 }
@@ -346,7 +341,7 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
   const serviceCatalogEntry = getPrimaryServiceCatalogEntry(service);
   const techGroups = getTechnologyGroups(parsed.sections);
   const faqs = getFaqs(parsed.sections);
-  const primaryStats = buildPrimaryStats(service, parsed.sections);
+  const primaryStats = buildPrimaryStats(service);
   const highlights = buildHighlights(service);
   const sectionLinks = parsed.sections.filter((section) => !/faq|get started today|let’s build|lets build/i.test(section.title));
 

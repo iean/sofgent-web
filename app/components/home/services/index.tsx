@@ -61,7 +61,7 @@ export default function Services() {
               className="font-extrabold tracking-[-0.035em] leading-[1.1] text-[#0c0c0c]"
               style={{ fontSize: "clamp(27px, 3.2vw, 42px)" }}
             >
-              Three things we do{" "}<br />better than anyone.
+              Three things we build,{" "}<br />end to end.
             </h2>
           </div>
           <Link

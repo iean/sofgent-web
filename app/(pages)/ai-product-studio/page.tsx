@@ -96,7 +96,7 @@ export default function AIStudioPage() {
                   Turn documents into <em className="not-italic text-[#326d6d]">structured data.</em> Automatically.
                 </h2>
                 <p className="text-[15px] text-[#6a6a6a] leading-[1.72] mb-8 max-w-[430px]">
-                  OCR alone isn&apos;t enough. We build end-to-end document intelligence — classify, extract, validate, and route — eliminating manual review entirely.
+                  OCR alone isn&apos;t enough. We build end-to-end document intelligence — classify, extract, validate, and route — so your team reviews the exceptions, not every page.
                 </p>
                 <div>
                   <Bullet title="Intelligent classification" desc="AI identifies document type, language, and structure — even with handwritten or scanned inputs." />
@@ -104,7 +104,7 @@ export default function AIStudioPage() {
                   <Bullet title="Validation + routing" desc="Confidence scoring, exception handling, and automatic routing to the right workflow or system." />
                   <Bullet title="Deployed in 4–6 weeks" desc="From intake brief to production pipeline — not months, not a PoC. A live system your team uses daily." />
                 </div>
-                <Outcome text="6-month manual process → fully automated in weeks" />
+                <Outcome text="Clear documents flow straight through. People check the exceptions." />
                 <Link href="/projects" className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[#326d6d] mt-6 group">
                   See our case studies <span className="group-hover:translate-x-0.5 transition-transform inline-flex"><ArrowRight /></span>
                 </Link>
@@ -130,14 +130,13 @@ export default function AIStudioPage() {
                 />
                 <div className="grid grid-cols-2 gap-2.5 mt-4">
                   <div className="rounded-[12px] p-5" style={{ background: "rgba(50,109,109,0.08)", border: "1px solid rgba(50,109,109,0.18)" }}>
-                    <div className="text-[20px] font-black line-through tracking-[-0.04em]" style={{ color: "#ccc" }}>Months</div>
-                    <div className="text-[17px] font-black mt-1 text-[#326d6d]">↓ Weeks</div>
+                    <div className="text-[24px] font-black tracking-[-0.04em] leading-tight text-[#326d6d]">4–6 weeks</div>
                     <div className="text-[12px] text-[#6a6a6a] mt-1">Brief to live pipeline</div>
-                    <div className="inline-flex items-center gap-1 mt-2 px-2 py-0.5 rounded-full text-[10px] font-bold" style={{ background: "rgba(34,197,94,0.1)", border: "1px solid rgba(34,197,94,0.2)", color: "#22c55e" }}>Weeks, not months</div>
+                    <div className="inline-flex items-center gap-1 mt-2 px-2 py-0.5 rounded-full text-[10px] font-bold" style={{ background: "rgba(34,197,94,0.1)", border: "1px solid rgba(34,197,94,0.2)", color: "#22c55e" }}>Focused, fixed scope</div>
                   </div>
                   <div className="rounded-[12px] p-5 border border-[#e4e4e4] bg-[#f6f6f6]">
                     <div className="text-[20px] font-black line-through tracking-[-0.04em]" style={{ color: "#ccc" }}>Manual</div>
-                    <div className="text-[17px] font-black mt-1 text-[#0c0c0c]">↓ Automated</div>
+                    <div className="text-[17px] font-black mt-1 text-[#0c0c0c]">↓ Exceptions only</div>
                     <div className="text-[12px] text-[#6a6a6a] mt-1">Document review</div>
                     <div className="inline-flex items-center gap-1 mt-2 px-2 py-0.5 rounded-full text-[10px] font-bold" style={{ background: "rgba(34,197,94,0.1)", border: "1px solid rgba(34,197,94,0.2)", color: "#22c55e" }}>Fewer hand-offs</div>
                   </div>
@@ -208,14 +207,13 @@ export default function AIStudioPage() {
                   <Bullet title="Vector + semantic search" desc="Embeddings, RAG pipelines, and retrieval infrastructure so your AI can query company knowledge." />
                   <Bullet title="Monitoring + observability" desc="Dashboards, data quality alerts, and lineage tracking — so you know what's flowing and when." />
                 </div>
-                <Outcome text="Legacy data stack rebuilt for AI in one 3-week sprint" />
+                <Outcome text="One governed data layer your AI products can query" />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div className="rounded-[14px] p-5" style={{ background: "rgba(50,109,109,0.08)", border: "1px solid rgba(50,109,109,0.18)" }}>
-                  <div className="text-[20px] font-black line-through tracking-[-0.04em]" style={{ color: "#ccc" }}>Weeks</div>
-                  <div className="text-[17px] font-black mt-1 text-[#326d6d]">↓ Days</div>
-                  <div className="text-[12px] text-[#6a6a6a] mt-1">Migration time</div>
-                  <div className="inline-flex items-center gap-1 mt-2 px-2 py-0.5 rounded-full text-[10px] font-bold" style={{ background: "rgba(34,197,94,0.1)", border: "1px solid rgba(34,197,94,0.2)", color: "#22c55e" }}>Faster turnaround</div>
+                  <div className="text-[24px] font-black tracking-[-0.04em] leading-tight text-[#326d6d]">Repeatable</div>
+                  <div className="text-[12px] text-[#6a6a6a] mt-1.5 leading-[1.5]">Pipelines you can re-run, not one-off migration scripts</div>
+                  <div className="inline-flex items-center gap-1 mt-2 px-2 py-0.5 rounded-full text-[10px] font-bold" style={{ background: "rgba(34,197,94,0.1)", border: "1px solid rgba(34,197,94,0.2)", color: "#22c55e" }}>Versioned</div>
                 </div>
                 <div className="rounded-[14px] p-5 border border-[#e4e4e4] bg-[#f6f6f6]">
                   <div className="text-[24px] font-black text-[#0c0c0c] tracking-[-0.04em] leading-tight">Clean,{" "}<br />queryable</div>
