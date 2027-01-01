@@ -19,6 +19,11 @@ const noIndexHeader = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
 const nextConfig = {
    // Remove framework disclosure (drops the X-Powered-By: Next.js header)
    poweredByHeader: false,
+   // getFallbackServices() reads these files with fs at request time. Next traces
+   // them for the pages but not for the sitemap route, so revalidation fails with ENOENT.
+   outputFileTracingIncludes: {
+      "/sitemap.xml": ["./app/data/services/**/*"],
+   },
    images: {
       remotePatterns: [
          {
