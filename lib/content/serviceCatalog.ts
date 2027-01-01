@@ -31,15 +31,16 @@ export interface ServiceCatalogEntry {
 }
 
 export const curatedServiceSlugs = [
-  "saas-micro-saas-solutions",
+  "ai-knowledge-base",
   "document-intelligence-systems",
   "advanced-ai-solutions",
   "system-integration",
-  "custom-software-development",
+  "ai-employee-onboarding",
+  "ai-enabled-custom-crm",
 ] as const;
 
 const defaultPlacementsBySlug: Record<string, SanityServiceCatalogPlacement[]> = {
-  "saas-micro-saas-solutions": [
+  "ai-knowledge-base": [
     {
       section: "primary",
       tag: "Core",
@@ -75,20 +76,31 @@ const defaultPlacementsBySlug: Record<string, SanityServiceCatalogPlacement[]> =
   "system-integration": [
     {
       section: "primary",
-      tag: "Add-on",
+      tag: "Core",
       graphic: "integration",
       order: 4,
+      title: "System Integration",
+      description:
+        "Connect your CRM, finance, payments, and internal tools so data moves between them without manual re-entry.",
+    },
+  ],
+  "ai-employee-onboarding": [
+    {
+      section: "primary",
+      tag: "Add-on",
+      graphic: "ai-feature",
+      order: 5,
       title: "AI Employee Onboarding",
       description:
         "A role-based onboarding system with source-linked SOPs, training flows, progress tracking, and manager visibility.",
     },
   ],
-  "custom-software-development": [
+  "ai-enabled-custom-crm": [
     {
       section: "primary",
       tag: "Standalone",
       graphic: "web",
-      order: 5,
+      order: 6,
       title: "AI-Enabled Custom CRM",
       description:
         "A sales and operations CRM tailored to your workflow, pipeline stages, customer records, and internal processes.",
@@ -97,7 +109,7 @@ const defaultPlacementsBySlug: Record<string, SanityServiceCatalogPlacement[]> =
 };
 
 const artworkBySlug: Record<string, { src: string; alt: string }> = {
-  "saas-micro-saas-solutions": {
+  "ai-knowledge-base": {
     src: "/images/services/ai-solutions/ai-knowledge-base.webp",
     alt: "AI knowledge base connecting verified enterprise information, semantic search, and secure team access",
   },
@@ -110,10 +122,14 @@ const artworkBySlug: Record<string, { src: string; alt: string }> = {
     alt: "AI knowledge transfer and quality platform connecting procedures, controls, and operational analytics",
   },
   "system-integration": {
+    src: "/images/services/system-integration.webp",
+    alt: "Connected business systems exchanging data",
+  },
+  "ai-employee-onboarding": {
     src: "/images/services/ai-solutions/employee-onboarding.webp",
     alt: "AI-enabled employee onboarding platform connecting identity, learning, tasks, documents, and analytics",
   },
-  "custom-software-development": {
+  "ai-enabled-custom-crm": {
     src: "/images/services/ai-solutions/custom-crm.webp",
     alt: "AI-enabled custom CRM connecting customer profiles, sales workflows, communication, and forecasting",
   },

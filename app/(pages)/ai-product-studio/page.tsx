@@ -191,7 +191,7 @@ export default function AIStudioPage() {
         </section>
 
         {/* ── 03: Data Infrastructure ── */}
-        <section className="border-b border-[#e4e4e4]" style={{ padding: "96px 0" }}>
+        <section id="data-infrastructure" className="border-b border-[#e4e4e4]" style={{ padding: "96px 0" }}>
           <div className="max-w-[1140px] mx-auto px-8">
             <div className="grid gap-10 lg:gap-20 items-start grid-cols-1 lg:grid-cols-2">
               <div>

@@ -113,7 +113,7 @@ function parseContent(markdown?: string): ParsedServiceContent {
 
 function renderInline(text: string) {
   const nodes: ReactNode[] = [];
-  const regex = /(\*\*(.+?)\*\*)|(`(.+?)`)|(\*(.+?)\*)/g;
+  const regex = /(\*\*(.+?)\*\*)|(`(.+?)`)|(\*(.+?)\*)|(\[([^\]]+)\]\((\/[^)\s]*)\))/g;
   let lastIndex = 0;
   let match: RegExpExecArray | null;
 
@@ -142,6 +142,12 @@ function renderInline(text: string) {
         <em key={match.index} className="italic">
           {match[6]}
         </em>,
+      );
+    } else if (match[7]) {
+      nodes.push(
+        <Link key={match.index} href={match[9]} className="font-semibold text-[#326d6d] underline">
+          {match[8]}
+        </Link>,
       );
     }
 

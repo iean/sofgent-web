@@ -31,7 +31,7 @@
     "title": "AI Product Studio | AI Apps and SaaS for Operations Teams",
     "description": "SofGent is an AI product studio for operations teams. We design, build and launch AI apps, internal tools and SaaS MVPs, production-ready in 4–6 weeks."
   },
-  "/services/custom-software-development": {
+  "/services/ai-enabled-custom-crm": {
     "title": "AI-Enabled Custom CRM | SofGent",
     "description": "A sales and operations CRM tailored to your workflow — pipeline stages, customer records, and internal processes with AI built in. Shipped by SofGent in weeks."
   },
@@ -43,7 +43,7 @@
     "title": "AI Knowledge & Quality Platform | SofGent",
     "description": "A system for knowledge transfer, onboarding, quality standards, and guided execution — built production-ready by SofGent."
   },
-  "/services/saas-micro-saas-solutions": {
+  "/services/ai-knowledge-base": {
     "title": "AI Knowledge Base | SofGent",
     "description": "A governed knowledge workspace that turns SOPs, synced sources, and team know-how into searchable answers and reusable training material. Built production-ready by SofGent."
   },
@@ -68,6 +68,10 @@
     "description": "Ensure software quality with our end-to-end testing services. From manual QA to QA automation services, SofGent ensures reliable and bug-free solutions."
   },
   "/services/system-integration": {
+    "title": "System Integration Services | SofGent",
+    "description": "SofGent connects your CRM, finance, payments and internal tools with monitored API integrations. Fixed scope, typically 1–2 weeks for one integration, from $4k."
+  },
+  "/services/ai-employee-onboarding": {
     "title": "AI Employee Onboarding | SofGent",
     "description": "A role-based onboarding system with source-linked SOPs, training flows, progress tracking, and manager visibility — built production-ready by SofGent."
   },

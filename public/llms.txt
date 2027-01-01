@@ -10,7 +10,9 @@ Contact: contact@sofgent.com · https://www.sofgent.com/contact
 - [Services overview](https://www.sofgent.com/services): AI product and MVP development, AI document automation, AI integration and automation.
 - [OCR document automation](https://www.sofgent.com/services/document-intelligence-systems): Turn PDFs, forms, scans and attachments into structured, validated data.
 - [AI SaaS MVP development](https://www.sofgent.com/product-development): From scoped idea to a live, monitored product.
-- [Custom software](https://www.sofgent.com/custom-software): Workflow tools, internal platforms and integrations built around how a business already works.
+- [Custom software](https://www.sofgent.com/custom-software): Workflow tools and internal platforms built around how a business already works.
+- [System integration](https://www.sofgent.com/services/system-integration): Connect CRM, finance, payments and internal tools with monitored API integrations.
+- [AI knowledge base](https://www.sofgent.com/services/ai-knowledge-base): Searchable answers from SOPs, documents and team know-how.
 
 ## How we work
 

@@ -99,7 +99,7 @@ const pillars = [
     title: "AI Integration & Automation",
     desc: "Connect Claude, GPT, and custom models into your existing tools — CRM, Slack, ERP — via clean, monitored workflows.",
     points: ["Claude / GPT / custom LLMs wired in", "Triggers from email, webhook, or form", "Observable, logged, human-in-loop ready"],
-    href: "/custom-software",
+    href: "/services/system-integration",
     img: "/images/services/system-integration.webp",
     accent: "#2a5f5f",
     icon: (
@@ -135,19 +135,19 @@ const addons = [
     title: "AI Training Data Pipelines",
     desc: "Structured, labeled, clean data so your models train on signal — not noise. ETL, validation, and versioning included.",
     tag: "Foundation",
-    href: "/services/advanced-ai-solutions",
+    href: "/ai-product-studio#data-infrastructure",
   },
   {
     title: "AI Product Design & UX",
     desc: "Interfaces built for AI products — prompt UIs, dashboards, review queues. Tested with real users before a line of prod code.",
     tag: "Design",
-    href: "/services/custom-software-development",
+    href: "/product-development",
   },
   {
     title: "MLOps & AI Deployment",
     desc: "CI/CD for AI — model versioning, rollback, cost monitoring, and alerting. Your AI stays live, observable, and under control.",
     tag: "Ops",
-    href: "/services/system-integration",
+    href: "/how-we-build-saas",
   },
 ];
 
@@ -437,7 +437,7 @@ export default async function Home() {
                   <li key={t} className="text-[13.5px] text-[#1a1a1a] flex gap-2.5 items-start"><Check /> {t}</li>
                 ))}
               </ul>
-              <Link href="/custom-software" className="inline-flex items-center gap-2 text-[14px] font-semibold text-white px-5 py-2.5 rounded-[8px] hover:opacity-90 transition-all" style={{ background: "#326d6d" }}>Explore integrations <ArrowRight /></Link>
+              <Link href="/services/system-integration" className="inline-flex items-center gap-2 text-[14px] font-semibold text-white px-5 py-2.5 rounded-[8px] hover:opacity-90 transition-all" style={{ background: "#326d6d" }}>Explore integrations <ArrowRight /></Link>
             </div>
 
             {/* flow graph */}

@@ -1,7 +1,7 @@
 ---
 icon: "/icons/services/image-processing.svg"
-title: Custom SaaS & Micro SaaS Solutions
-description: Tailored SaaS and Micro SaaS solutions.
+title: AI Knowledge Base
+description: A governed knowledge platform that turns SOPs, playbooks, and team expertise into searchable answers.
 order: 3
 ---
 

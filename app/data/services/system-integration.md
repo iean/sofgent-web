@@ -1,71 +1,74 @@
 ---
 icon: "/icons/services/system-integration.svg"
 title: System Integration
-description: Connecting different systems to work together seamlessly.
+description: Connect the systems you already run so data moves between them without manual re-entry.
 order: 7
 ---
 ![System Integration](/images/services/system-integration.webp)
-Employee onboarding becomes expensive when every new hire depends on memory, shadowing, and informal handoff. This solution gives teams a structured onboarding system with role-specific tasks, learning paths, source-linked SOP access, and progress visibility.
 
-Instead of scattered documents and ad hoc explanations, new employees get a guided path through what they need to learn, complete, and understand in the first days, weeks, and months.
+SofGent connects the software your business already runs: CRM, finance, payments, support, and internal tools. Records stay in step, work moves on its own, and your team stops copying data between screens.
 
-## What this service covers
+We build each integration to survive real conditions. Partner APIs time out, send duplicates, and change format. Every flow we ship has retries, logging, and a clear place for exceptions.
 
-- Role-based onboarding journeys
-- Department, branch, or team-specific checklists
-- SOP and training-content access from one place
-- Shared-source sync so onboarding material stays tied to current documents
-- Progress tracking for managers and team leads
-- Task completion, handoff, and sign-off flows
-- Knowledge links between onboarding, quality, and operations
+## What we connect
 
-## Best fit
+- CRM, ERP, and accounting systems
+- Payment providers, bank feeds, and ledgers
+- Email, Slack, Microsoft Teams, and web forms
+- Internal databases, spreadsheets, and legacy applications
+- Partner and supplier APIs, webhooks, and file transfers
+- AI models such as Claude and GPT, added to workflows you already have
 
-This is a strong fit for organisations hiring regularly, operating across multiple locations, or struggling to onboard consistently across teams.
+## What you get
 
-It is commonly used for:
+- API and webhook integrations with documented data mapping
+- Queues, retries, and duplicate protection, so one failed call does not lose a record
+- An exception list your team can review and act on
+- Logs and alerts that show what moved, when, and what failed
+- Code and documentation in your repositories and cloud accounts
 
-- new staff ramp-up
-- branch or site onboarding consistency
-- compliance-sensitive training paths
-- manager-led sign-off processes
-- process-heavy operational teams
+## How we deliver
 
-## Our delivery approach
+1. **Map the systems**
 
-1. **Onboarding audit**
+- List each system, its owner, its data, and how it can be reached.
 
-- Review current onboarding steps, hidden knowledge, delays, and failure points.
+2. **Agree the contract**
 
-2. **Journey design**
+- Define which system owns each field, what triggers a sync, and what happens on failure.
 
-- Define what each role needs to know, do, and complete across the first 30, 60, and 90 days.
+3. **Build and test**
 
-3. **Platform build**
+- Build the integration and test it against sandbox accounts and real failure cases.
 
-- Build the onboarding system with tasks, content, source links, permissions, progress tracking, and reporting.
+4. **Launch and monitor**
 
-4. **Rollout and improvement**
+- Go live with monitoring and alerts, then support it for 30 days.
 
-- Launch with real teams, measure adoption, and improve the onboarding path over time.
+## Timeline and price
 
-## Technology Stack
+- One integration or pipeline: typically 1–2 weeks, from $4k
+- Several systems with a user interface or AI layer: typically 4–6 weeks, from $12k
+- Ongoing integration work: a monthly engagement, priced to scope
 
-- Frontend: Next.js, React, responsive onboarding flows
-- Backend: Node.js, PostgreSQL, permission-aware data model
-- Admin: manager dashboard, content controls, reporting views, and source governance
+You get a fixed scope and a fixed price before we start. The main things that change the price are the number of systems, the quality of their APIs, and how much old data needs cleaning.
 
-## Why SofGent
+## Example: payments and reconciliation
 
-**Operational onboarding focus**
-We design around real employee ramp-up, not abstract LMS features.
+A fintech operations team relied on manual reconciliation, inconsistent partner APIs, and fragile back-office handoffs. We built an integration layer for payments, reconciliation, ledger updates, and exceptions. Payment events, ledger logic, and partner calls are separated, so a failed call can be retried safely.
 
-**Connects learning to execution**
-Staff do not just read material — they follow a guided path tied to real work.
+[Read the payment integration case study](/projects/fintech-payment-integration-system)
 
-**Designed for scale**
-The system can support multiple roles, departments, locations, and future quality workflows.
+## FAQs
 
-## Get Started Today
+**What if one of our systems has no API?**
+We look for another supported route first, such as a database connection, scheduled file export, or webhook. If there is no reliable route, we tell you during scoping.
 
-If your current onboarding depends too much on managers repeating the same guidance, we can scope a structured onboarding product that standardises the experience.
+**Can you add AI to an existing workflow?**
+Yes. We can add steps that classify, extract, or draft inside the flow, with a person approving the results that matter.
+
+**Do we have to replace our current software?**
+No. Integration work connects the tools you already use. If a tool is the real problem, custom software may be the better fit, and we will say so.
+
+**Who owns the integration?**
+You do. The code, documentation, and accounts are yours.
