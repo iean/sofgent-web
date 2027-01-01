@@ -1,6 +1,6 @@
 # Email & WhatsApp Setup for Contact Form
 
-The contact form has been updated to send emails to `support@sofgent.com` and WhatsApp notifications when users submit the form.
+The contact form has been updated to send emails to `contact@sofgent.com` and WhatsApp notifications when users submit the form.
 
 ## Environment Variables Required
 
@@ -14,7 +14,13 @@ EMAIL_PASS=your-app-password
 # WhatsApp Configuration (Optional)
 WHATSAPP_NUMBER=+8801537740365
 WHATSAPP_API_URL=https://your-whatsapp-api-endpoint.com/send
+
+# Backup copy of every enquiry as a JSON POST (Optional, recommended)
+CONTACT_WEBHOOK_URL=https://your-crm-or-automation-endpoint.example/hook
 ```
+
+Every configured channel receives each enquiry. The visitor sees a confirmation when at least one
+accepts it. If none does, the API returns 503 and the form offers a pre-filled email and a phone number.
 
 ## Gmail Setup Instructions
 
@@ -60,7 +66,7 @@ To enable WhatsApp notifications, you'll need:
 1. Start your development server: `npm run dev`
 2. Navigate to the contact page
 3. Fill out and submit the form
-4. Check your email (support@sofgent.com) for the new message
+4. Check your email (contact@sofgent.com) for the new message
 5. Check your WhatsApp for the notification (if configured)
 
 ## Security Notes
